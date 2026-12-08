@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خانه</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f6f6">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:'Vazirmatn';src:url(Vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#111;font-family:'Vazirmatn',Tahoma,sans-serif;color:#1c1c1e}
+#stage{position:absolute;left:50%;top:50%;width:360px;height:691px;background:#f3f3f3;overflow:hidden;transform-origin:0 0}
+.a{position:absolute}
+svg{display:block}
+.card{position:absolute;background:#fff;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center}
+/* status */
+#sbX{left:0;top:0;width:360px;height:27.5px;background:#f6f6f6;direction:ltr;font-family:Roboto,Arial,sans-serif;font-size:12px;color:#333;z-index:5}
+#sb .t{position:absolute;left:29px;top:6px;font-size:12.5px;letter-spacing:.2px}
+#sb .p{position:absolute;right:28px;top:6px;font-size:12px;font-weight:500;display:flex;gap:4px;align-items:center}
+/* top */
+#stats{left:19px;top:46px;width:42px;height:40px;border-radius:12px}
+#rate{left:22.5px;top:85px;width:36px;height:22.5px;border:1.5px solid #1b4fbd;border-radius:3px;background:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#222;z-index:3;direction:rtl}
+#bal{left:88px;top:42.5px;width:184px;height:46.5px;border-radius:14px;gap:9px;direction:ltr;flex-direction:row-reverse}
+#bal small{font-size:12px;color:#444;font-weight:500;direction:rtl}
+#bal b{font-size:23px;font-weight:900;letter-spacing:1.6px;color:#1b1b1b;font-family:'Vazirmatn',Roboto,sans-serif}
+#menu{left:299px;top:46px;width:42px;height:42px;border-radius:12px}
+#dot{left:333px;top:42px;width:11px;height:11px;border-radius:50%;background:#ee3d32;z-index:3}
+/* bottom controls */
+#loc{left:16px;top:433px;width:35px;height:35px;border-radius:10px}
+#tip{left:58px;top:421px;width:188px;height:51px;background:#0b50d9;color:#fff;border-radius:9px;padding:0 10px 0 8px;display:flex;align-items:center;font-size:12.6px;line-height:22.5px;font-weight:500;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#tipA{left:101px;top:471px;width:0;height:0;border:7px solid transparent;border-top:8px solid #0b50d9;border-bottom:0}
+.btn{top:481.5px;height:42px;border-radius:13px;font-size:13.5px;font-weight:700;gap:12px;color:#111}
+#fix{left:16px;width:173px}
+#pref{left:211px;width:133px}
+.radio{width:23px;height:23px;border-radius:50%;background:#fff;border:2.5px solid #0b50d9;position:relative}
+.radio:after{content:"";position:absolute;left:3.5px;top:3.5px;width:10px;height:10px;border-radius:50%;background:#0b50d9}
+/* report */
+#perf{left:21px;top:532.5px;width:318px;height:103.5px;border-radius:9px;display:block}
+#perf .ttl{position:absolute;right:15px;top:10px;font-size:13.5px;font-weight:700;color:#222}
+#perf .chip{position:absolute;left:14px;top:13.5px;width:49px;height:20px;background:#e4e6e9;border-radius:3px;font-size:11.5px;color:#444;display:flex;align-items:center;justify-content:center}
+#perf .c{position:absolute;top:42px;width:106px;text-align:center}
+#perf .c b{display:block;font-size:15.5px;font-weight:800;color:#222;line-height:22px}
+#perf .c span{display:block;font-size:12.5px;color:#777;margin-top:10px;line-height:18px}
+#perf .d{position:absolute;top:30px;width:1px;height:46px;background:#ddd}
+/* nav */
+#nav{left:0;top:626px;width:360px;height:65px;background:#fff;box-shadow:0 -1px 5px rgba(0,0,0,.08)}
+.n{position:absolute;top:0;width:70px;margin-left:-35px;text-align:center;font-size:13px;color:#9b9b9b;cursor:pointer}
+.n svg{margin:9px auto 0}
+.n span{display:block;margin-top:2px;line-height:20px}
+.n.on{color:#000;font-weight:500}
+#pw{left:158px;top:644.5px;width:44px;height:44px;border-radius:50%;border:1.5px solid #8c8c8c;background:#fff;display:flex;align-items:center;justify-content:center;z-index:2}
+#sysX{left:0;top:718.5px;width:360px;height:41.5px;background:#f2f2f2}
+
+#s2{left:0;top:0;width:360px;height:626px;background:#f2f4f7;display:none;z-index:1;overflow:hidden}
+#s2.show{display:block}
+#s2 .hd{position:absolute;left:0;top:0;width:360px;height:190px;background:#fff}
+#s2 .sm{position:absolute;top:57.5px;width:158px;height:118.5px;border:1px solid #d9dde3;border-radius:14px;background:#fff}
+#s2 .sm .l{position:absolute;left:14px;top:12px;font-size:12px;color:#222;font-weight:500}
+#s2 .sm .v{position:absolute;left:14px;top:25px;font-size:25px;font-weight:900;color:#222;line-height:48px;direction:rtl}
+#s2 .sm .ln{position:absolute;left:13px;right:14px;top:71px;height:1px;background:#d9dde3}
+#s2 .sm .f{position:absolute;right:14px;top:84px;font-size:10.5px;font-weight:700;color:#444;line-height:20px}
+#s2 .sm .ch{position:absolute;left:15px;top:85px}
+#s2 .sm .ic{position:absolute;right:15px;top:15px}
+#s2 .big{position:absolute;left:14.5px;top:205.5px;width:331px;height:351px;background:#fff;border:1px solid #dde1e6;border-radius:14px}
+#s2 .t{position:absolute;white-space:nowrap;line-height:24px;margin-top:-12px}
+#s2 .gr{color:#9ea3aa;font-size:12px}
+#s2 .vl{font-size:21px;font-weight:800;color:#222}
+#s2 .vl small{font-size:13px;font-weight:500;margin-right:5px}
+#s2 .hl{position:absolute;left:17.5px;width:325px;height:1px;background:#dde1e6}
+#s2 .vd{position:absolute;top:331.5px;width:1px;height:72px;background:#d8dce1}
+#s2 .bt{position:absolute;left:31.5px;top:501px;width:297px;height:42px;border-radius:11px;background:#0a4ed9;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+#s3{left:0;top:0;width:360px;height:626px;background:#fff;display:none;z-index:2;overflow:hidden}
+#s3.show{display:block}
+#s3 .hdr{position:absolute;left:0;top:0;width:360px;height:92px;background:#fff;z-index:2}
+#s3 .tt{position:absolute;right:46.5px;top:11px;font-size:15.5px;font-weight:800;color:#222;line-height:25px}
+#s3 .tab{position:absolute;top:56px;width:180px;text-align:center;font-size:13.5px;font-weight:700;line-height:26px;color:#555;cursor:pointer}
+#s3 .tab.on{color:#0a4ed9}
+#s3 .tl{position:absolute;left:0;top:91px;width:360px;height:1px;background:#dcdfe3}
+#s3 .tu{position:absolute;left:180px;top:89px;width:180px;height:3px;background:#0a4ed9}
+#s3 .sc{position:absolute;left:0;top:92px;width:360px;height:534px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#s3 .sc::-webkit-scrollbar{display:none}
+#s3 .in{position:relative;width:360px;height:1830px}
+#s3 .p{position:absolute;white-space:nowrap}
+#s3 .gl{position:absolute;left:14px;width:320px;height:0;border-top:1px dashed #b5b5b5}
+#s3 .br{position:absolute;width:38.5px;border-radius:6px;background:#7ba5ff}
+#s3 .xl{position:absolute;top:300px;width:50px;margin-left:-25px;text-align:center;font-size:12.5px;color:#777;line-height:24px}
+#s3 .sum{position:absolute;right:14.5px;font-size:14.5px;color:#333;line-height:24px;margin-top:-12px}
+#s3 .num{position:absolute;left:14px;margin-top:-14px;line-height:28px;font-size:22px;font-weight:900;color:#222}
+#s3 .num small{font-size:12.5px;font-weight:400;margin-right:6px}
+#s3 .gs{position:absolute;left:0;top:430px;width:360px;height:1400px;background:#f3f5f8;border-radius:14px 14px 0 0}
+#s3 .dc{position:absolute;left:14px;width:332px;height:193.5px;background:#fff;border-radius:14px;border:1px solid #e6e8ec}
+#s3 .dc.f{box-shadow:0 3px 8px rgba(0,0,0,.2);border-color:#fff}
+#s3 .dc.z>*{opacity:.4}
+#s3 .dc .bd{position:absolute;right:17px;top:17px;height:20.5px;padding:0 9px;border-radius:7px;font-size:12.5px;line-height:20.5px;color:#222;background:#f2b73b}
+#s3 .dc.z .bd{background:#eef0f2}
+#s3 .dc .ch{position:absolute;left:20px;top:19px}
+#s3 .dc .tr{position:absolute;right:16.5px;top:66px;transform:translateY(-50%);font-size:18px;font-weight:800;color:#222;white-space:nowrap}
+#s3 .dc .am{position:absolute;left:17px;top:66px;transform:translateY(-50%);font-size:22px;font-weight:900;color:#222;white-space:nowrap}
+#s3 .dc .am small{font-size:14px;font-weight:400;margin-right:5px}
+#s3 .dc .hr{position:absolute;left:17px;right:17px;top:98px;height:1px;background:#dcdfe3}
+#s3 .dc .vd{position:absolute;top:119.5px;width:1px;height:56.5px;background:#d3d7dc}
+#s3 .dc .lb{position:absolute;top:121px;transform:translate(-50%,-50%);font-size:13px;color:#333;white-space:nowrap}
+#s3 .dc .vv{position:absolute;top:156px;transform:translate(-50%,-50%);font-size:22px;font-weight:900;color:#222;white-space:nowrap}
+#s3 .dc .vv small{font-size:13.5px;font-weight:500;margin-right:5px}
+
+#s4{left:0;top:0;width:360px;height:626px;background:#061b47;display:none;z-index:3;overflow:hidden}
+#s4.show{display:block}
+#s4 .p{position:absolute;white-space:nowrap}
+#s4 .wc{position:absolute;left:10.5px;top:111px;width:339px;height:205px;background:#fff;border-radius:10px}
+#s4 .li{position:absolute;left:0;right:0;height:1px;background:#d9dce0}
+#s4 .sheet{position:absolute;left:0;top:323.5px;width:360px;height:310px;background:#fff;border-radius:18px 18px 0 0}
+#s4 .lst{position:absolute;left:0;top:385px;width:360px;height:241px;overflow-y:auto;scrollbar-width:none;background:#fff}
+#s4 .lst::-webkit-scrollbar{display:none}
+#s4 .it{position:relative;width:360px;height:81.5px;border-bottom:1px solid #d9dce0}
+#s4 .it .ch{position:absolute;right:11.5px;top:16.5px;height:25px;line-height:25px;padding:0 6px;background:#f3f4f6;border-radius:5px;font-size:14px;color:#222}
+#s4 .it .am{position:absolute;right:60px;top:27.5px;transform:translateY(-50%);font-size:16.5px;font-weight:500;color:#222}
+#s4 .it .ds{position:absolute;right:11.5px;top:58.5px;transform:translateY(-50%);font-size:13.5px;color:#777;white-space:nowrap}
+#s4 .it .tm{position:absolute;left:74px;top:27.5px;transform:translateY(-50%);font-size:15px;font-weight:900;color:#222}
+#s4 .it .dy{position:absolute;left:28.5px;top:27.5px;transform:translateY(-50%);font-size:15px;color:#222}
+#s4 .it .cv{position:absolute;left:12px;top:35px}
+
+#stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#s2,#s3,#s4{display:block;visibility:hidden;opacity:0;transform:translateX(-26px);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .22s,visibility 0s .3s}
+#s2.show,#s3.show,#s4.show{visibility:visible;opacity:1;transform:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .22s,visibility 0s}
+.tap{cursor:pointer;transition:scale .14s cubic-bezier(.2,.8,.2,1),filter .14s,background-color .14s}
+.tap:active{scale:.94;filter:brightness(.93)}
+.tap2{cursor:pointer;border-radius:50%;transition:background-color .15s,scale .15s}
+.tap2:active{background:rgba(120,120,120,.22);scale:.9}
+#s4 .it{cursor:pointer;transition:background-color .15s}
+#s4 .it:active{background:#f1f3f6}
+#md{position:absolute;inset:0;z-index:30;visibility:hidden;transition:visibility 0s .25s}
+#md.on{visibility:visible;transition:none}
+#md .mb{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .22s}
+#md.on .mb{opacity:1}
+#md .ms{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:20px 18px 24px;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#md.on .ms{transform:none}
+#md .mt{font-size:14px;font-weight:700;color:#222;margin-bottom:12px;line-height:22px}
+#md input{width:100%;height:46px;border:1.5px solid #cfd5dd;border-radius:11px;padding:0 12px;font:700 18px 'Vazirmatn',Roboto,sans-serif;outline:none;text-align:right;color:#111;-webkit-user-select:text;user-select:text}
+#md input:focus{border-color:#0a4ed9}
+#md .mr{display:flex;gap:10px;margin-top:14px}
+#md button{flex:1;height:44px;border:0;border-radius:11px;font:700 14px 'Vazirmatn',sans-serif;cursor:pointer;transition:scale .12s,filter .12s}
+#md button:active{scale:.96;filter:brightness(.93)}
+#md #mo{background:#0a4ed9;color:#fff}#md #mc{background:#eceff3;color:#333}
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="a" id="home" style="z-index:0;left:0;top:-27.5px;width:360px;height:760px">
+<svg class="a" id="map" width="360" height="760" viewBox="0 0 360 760" style="left:0;top:0">
+  <rect width="360" height="760" fill="#f3f3f3"/>
+  <path d="M0 540 L60 535 L110 640 L0 660Z" fill="#f7f5cf"/>
+  <path d="M300 625 L360 590 L360 690 L330 700Z" fill="#b9e8a8"/>
+  <g id="blocks"></g>
+  <!-- boulevard -->
+  <path d="M-30 415 L272 -20" stroke="#fff" stroke-width="64" fill="none"/>
+  <path d="M-30 415 L272 -20" stroke="#ececec" stroke-width="1.2" fill="none" transform="translate(-26 -18)"/>
+  <path d="M-30 415 L272 -20" stroke="#ececec" stroke-width="1.2" fill="none" transform="translate(26 18)"/>
+  <path d="M130 215 L158 195 L150 235Z" fill="#e6e6e6" stroke="#d4d4d4" stroke-width=".6"/>
+  <path d="M136 205 l5 7 -3 -.5z" fill="#777"/>
+  <!-- labels -->
+  <g font-size="10" fill="#555" font-weight="500">
+    <text transform="translate(12 365) rotate(-55)" font-size="11">بلوار نبوت</text>
+    <text transform="translate(190 120) rotate(-55)" font-size="11">بلوار نبوت</text>
+    <text transform="translate(40 190) rotate(-90)" font-size="9.5" text-anchor="middle">هاتف ۲</text>
+    <text transform="translate(88 175) rotate(-90)" font-size="9.5" text-anchor="middle">هاتف ۱</text>
+    <text transform="translate(88 240) rotate(-90)" font-size="9.5" text-anchor="middle" opacity="0">.</text>
+    <text transform="translate(97 340) rotate(-26)" font-size="9.5">سوم</text>
+    <text transform="translate(352 235) rotate(-26)" font-size="9.5" text-anchor="end">سوم</text>
+    <text transform="translate(352 305) rotate(-26)" font-size="9.5" text-anchor="end">دوم</text>
+    <text transform="translate(3 455) rotate(-23)" font-size="9.5">دوم</text>
+    <text transform="translate(340 400) rotate(-26)" font-size="9.5" text-anchor="end">( چگینی )</text>
+    <text transform="translate(358 505)" font-size="9" text-anchor="end">ولد</text>
+    <text transform="translate(347 548) rotate(-52)" font-size="9">اجرا</text>
+  </g>
+  <g font-size="11" fill="#333" font-weight="700" text-anchor="middle">
+    <text x="100" y="117" font-size="10.5">ایمن ساز الکترونیک</text>
+    <text x="226" y="168">فروشگاه سیب تل</text>
+    <text x="140" y="283">استاربرگر</text>
+    <text x="75" y="397" font-size="10.5">تعمیرات صندلی و</text>
+    <text x="75" y="413" font-size="10.5">ضبط وباند الوندی</text>
+    <text x="45" y="432" font-size="10">تیپاکس مهرویلا</text>
+  </g>
+  <!-- POI icons -->
+  <g>
+    <circle cx="99" cy="96" r="10" fill="#6ab4de"/><path d="M95 92h6l-1.5 5h4L96 104l1.5-5H94z" fill="#fff" transform="translate(-1 -3) scale(.9)"/>
+    <circle cx="214" cy="148" r="10.5" fill="#6ab4de"/><rect x="210" y="142" width="8" height="12" rx="1.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="214" cy="151.5" r=".9" fill="#fff"/>
+    <circle cx="234" cy="97" r="14" fill="#c98a66"/><path d="M229 90v15M227 90v5.5M231 90v5.5M229 95.5v2M239 90v15M239 90c-4.5 2-4.5 9 0 10" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="124" cy="248" r="14" fill="#c98a66"/><path d="M119 241v15M117 241v5.5M121 241v5.5M119 246.5v2M129 241v15M129 241c-4.5 2-4.5 9 0 10" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="377" r="10.5" fill="#6ab4de"/><path d="M35 376h11l-1.5 7h-8z" fill="#fff"/><path d="M38 376v-2.5a2.5 2.5 0 0 1 5 0V376" stroke="#fff" fill="none" stroke-width="1.2"/>
+    <circle cx="27" cy="410" r="12.5" fill="#4a9d6a"/><circle cx="27" cy="410" r="12.5" fill="none" stroke="#fff" stroke-width="1"/>
+    <rect x="108" y="150" width="6" height="6" rx="1" fill="#d6b45a" stroke="#fff" stroke-width=".6"/>
+    <rect x="35" y="326" width="6" height="6" rx="1" fill="#d6b45a" stroke="#fff" stroke-width=".6"/>
+    <rect x="70" y="272" width="6" height="6" rx="1" fill="#d6b45a" stroke="#fff" stroke-width=".6"/>
+    <rect x="300" y="26" width="6" height="6" rx="1" fill="#d6b45a" stroke="#fff" stroke-width=".6"/>
+  </g>
+  <!-- car -->
+  <g transform="translate(180 372) rotate(-6)">
+    <ellipse cx="0" cy="3" rx="14" ry="30" fill="rgba(0,0,0,.2)"/>
+    <path d="M0 -29 C11 -29 13.5 -18 13.5 -6 L13.5 14 C13.5 25 9 29 0 29 C-9 29 -13.5 25 -13.5 14 L-13.5 -6 C-13.5 -18 -11 -29 0 -29Z" fill="#fff" stroke="#c9cdd2" stroke-width="1"/>
+    <path d="M-9.5 -13 C-6 -17.5 6 -17.5 9.5 -13 L8.5 -5.5 L-8.5 -5.5Z" fill="#2b3239"/>
+    <rect x="-9" y="-3.5" width="18" height="15" rx="3" fill="#f1f2f4" stroke="#d3d6da" stroke-width=".6"/>
+    <path d="M-8.5 14.5 L8.5 14.5 L7 21 L-7 21Z" fill="#2b3239"/>
+    <rect x="-16" y="-10" width="3.5" height="5.5" rx="1.2" fill="#e8eaed" stroke="#c9cdd2" stroke-width=".5"/><rect x="12.5" y="-10" width="3.5" height="5.5" rx="1.2" fill="#e8eaed" stroke="#c9cdd2" stroke-width=".5"/>
+  </g>
+</svg>
+
+<!-- top controls -->
+<div class="card" id="stats" style="cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="#111"><rect x="3" y="9.5" width="4.6" height="11.5" rx="1"/><rect x="9.7" y="3" width="4.6" height="18" rx="1"/><rect x="16.4" y="12" width="4.6" height="9" rx="1"/></svg></div>
+<div id="rate" class="a">۴٫۹۲</div>
+<div class="card" id="bal"><small>ریال</small><b id="balv">۱۰۰,۰۰۰</b></div>
+<div class="card" id="menu"><svg width="26" height="26" viewBox="0 0 24 24" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+<div class="a" id="dot"></div>
+
+<!-- mid controls -->
+<div class="card" id="loc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.6" fill="#111" stroke="none"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></div>
+<div class="a" id="tip">اگر موقعیتتان درست نیست، از اینجا آن را اصلاح کنید.</div>
+<div class="a" id="tipA"></div>
+<div class="card btn" id="fix"><span>اصلاح موقعیت مکانی</span><i class="radio"></i></div>
+<div class="card btn" id="pref"><span>ترجیحات سفر</span><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M3 7h9.5M17.5 7H21M3 17h3.5M11.5 17H21"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg></div>
+
+<!-- report -->
+<div class="card" id="perf">
+  <div class="ttl">گزارش عملکرد</div>
+  <div class="chip" id="hdate">۱۴ آذر</div>
+  <div class="d" style="left:106px"></div><div class="d" style="left:212px"></div>
+  <div class="c" style="left:0;width:106px"><b id="hc">۵٫۰۰٪</b><span>سفر لغوشده</span></div>
+  <div class="c" style="left:106px;width:106px"><b id="hn">۱٬۲۲۹٬۱۲۰ تومان</b><span>درآمد خالص</span></div>
+  <div class="c" style="left:212px;width:106px"><b id="ha">۱۹٫۷۳٪</b><span>سفر قبول‌شده</span></div>
+</div>
+
+</div>
+<div class="a" id="s2">
+ <div class="hd"></div>
+ <svg class="a" style="left:326px;top:19px" width="14" height="14" viewBox="0 0 14 14" stroke="#111" stroke-width="2" stroke-linecap="round" id="x2"><path d="M1 1l12 12M13 1L1 13"/></svg>
+ <div class="a" style="left:318px;top:11px;width:30px;height:30px;cursor:pointer" id="x2b"></div>
+ <div class="sm" style="left:187.5px">
+  <svg class="ic" width="26" height="26" viewBox="0 0 24 24"><path d="M12 1.5l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.6 5.5 22.5l1.7-7.4-5.7-5 7.5-.7z" fill="#f3b536"/></svg>
+  <div class="l">امتیاز</div><div class="v" id="s2r">۴٫۹۲</div><div class="ln"></div>
+  <div class="f">در ۱۰۰ امتیاز</div>
+  <svg class="ch" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 1.5L2 6.5l4.5 5"/></svg>
+ </div>
+ <div class="sm" style="left:14.5px">
+  <svg class="ic" width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="#3aaf6b" stroke-width="3.6" stroke-linecap="round"><path d="M4 21A11 11 0 0 1 4.5 8.5C8 4 20 4 23.5 8.5A11 11 0 0 1 24 21"/><path d="M14 22l-1.5-7" stroke-width="3"/></svg>
+  <div class="l">سفر قبول‌شده</div><div class="v" id="s2a">٪۱۹٫۷۳</div><div class="ln"></div>
+  <div class="f">در ۲۰۰ درخواست آخر</div>
+  <svg class="ch" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 1.5L2 6.5l4.5 5"/></svg>
+ </div>
+ <div class="big"></div>
+ <div class="a" style="left:284px;top:221px;width:44.5px;height:24.5px;background:#f2b73b;border-radius:8px;font-size:13px;font-weight:500;color:#222;display:flex;align-items:center;justify-content:center">امروز</div>
+ <div class="a" style="left:262.5px;top:229.5px;width:7px;height:7px;border-radius:50%;background:#3bb273"></div>
+ <div class="a" style="left:134.5px;top:220.5px;width:91px;height:91px;border-radius:50%;border:4px solid #eceff3"></div>
+ <div class="t" style="left:180px;top:243.5px;transform:translateX(-50%);font-size:12.5px;color:#333">تعداد سفر</div>
+ <div class="t" style="left:180px;top:276.5px;transform:translateX(-50%);font-size:25px;font-weight:900;color:#0a4ed9" id="s2t">۱۶</div>
+ <div class="vd" style="left:124.5px"></div><div class="vd" style="left:235.5px"></div>
+ <div class="t gr" style="left:291px;top:341px;transform:translateX(-50%)">مسافت طی‌شده</div>
+ <div class="t gr" style="left:180px;top:341px;transform:translateX(-50%)">اس‌پی</div>
+ <div class="t gr" style="left:69px;top:341px;transform:translateX(-50%)">لغو سفر</div>
+ <div class="t vl" style="left:290px;top:382.5px;transform:translateX(-50%)"><span id="s2k">۷۷</span><small>کیلومتر</small></div>
+ <div class="t vl" style="left:180px;top:382.5px;transform:translateX(-50%)" id="s2s">۱۲۰</div>
+ <div class="t vl" style="left:69px;top:382.5px;transform:translateX(-50%)" id="s2c">٪۵٫۰۰</div>
+ <div class="hl" style="top:417.5px"></div>
+ <div class="t" style="right:32px;top:451px;font-size:15px;color:#333">درآمد خالص:</div>
+ <div class="t vl" style="left:32.5px;top:451px"><span id="s2n">۱٬۲۲۹٬۱۲۰</span><small style="font-size:15px;font-weight:400">تومان</small></div>
+ <div class="hl" style="top:486px"></div>
+ <div class="bt">مشاهده گزارش‌های قبلی</div>
+</div>
+<div class="a" id="s3">
+ <div class="hdr">
+  <svg class="a" style="left:326px;top:18px" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="bk"><path d="M1 8h14M9 2l6 6-6 6" transform="rotate(180 8 8)" opacity="0"/><path d="M15 8H2M8 2l-6 6 6 6" transform="rotate(180 8 8)"/></svg>
+  <div class="a" id="bkb" style="left:318px;top:8px;width:34px;height:34px;cursor:pointer"></div>
+  <div class="tt">گزارش عملکرد</div>
+  <div class="tab on" style="left:180px">گزارش روزانه</div>
+  <div class="tab" style="left:0">گزارش ماهانه</div>
+ </div>
+ <div class="tl"></div><div class="tu"></div>
+ <div class="sc"><div class="in" id="in3">
+  <div class="p" style="right:15px;top:25px;transform:translateY(-50%);font-size:14px;font-weight:800;color:#222" id="s3d">۹ - ۱۴ آذر ۱۴۰۵</div>
+  <svg class="p" style="left:20px;top:19px" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 1.5L1.8 7l4.7 5.5"/></svg>
+  <svg class="p" style="left:55px;top:19px" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#b5b8bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L6.2 7l-4.7 5.5"/></svg>
+  <div class="p" style="right:15px;top:55px;transform:translateY(-50%);font-size:13.5px;color:#8a8a8a">میلیون تومان</div>
+  <div id="ch3" class="p" style="left:0;top:0"></div>
+  <div class="sum" style="top:364px">درآمد خالص امروز:</div>
+  <div class="num" style="top:364px"><span id="s3n">۱٬۲۲۹٬۱۲۰</span><small>تومان</small></div>
+  <div class="sum" style="top:405.5px">میانگین درآمد روزانه:</div>
+  <div class="num" style="top:405.5px"><span id="s3v">۱٬۵۹۱٬۵۱۰</span><small>تومان</small></div>
+  <div class="gs" id="gs3"></div>
+  <div class="p" style="right:15px;top:458.5px;transform:translateY(-50%);font-size:19px;font-weight:800;color:#222">گزارش روزانه</div>
+ </div></div>
+</div>
+<div class="a" id="s4">
+ <div class="p" style="left:14px;top:24px;transform:translateY(-50%);font-size:13.5px;font-weight:500;color:#fff">ویرایش شماره شبا</div>
+ <svg class="p" style="left:329px;top:16px" width="13" height="13" viewBox="0 0 13 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M1 1l11 11M12 1L1 12"/></svg>
+ <div class="a" id="x4" style="left:318px;top:6px;width:34px;height:34px;cursor:pointer"></div>
+ <div class="p" style="left:10.5px;top:64px;width:33.5px;height:32.5px;background:#0a4ed9;border-radius:11px;box-shadow:0 2px 6px rgba(0,0,0,.3)"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" style="margin:9px"><path d="M7 1v12M1 7h12"/></svg></div>
+ <div class="p" style="left:180px;top:78.5px;transform:translate(-50%,-50%);color:#fff;direction:ltr;font-size:13px;display:flex;align-items:baseline;gap:5px;flex-direction:row-reverse"><span style="font-weight:400;opacity:.9">ریال</span><b id="wv" style="font-size:19.5px;font-weight:900;letter-spacing:1.2px">۱۰۰,۰۰۰</b></div>
+ <div class="p" style="left:287px;top:66.5px;width:62.5px;height:26.5px;background:#3a4d70;border-radius:6px;color:#fff;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center">اعتبار شما</div>
+ <div class="wc">
+  <div class="p" style="right:11px;top:22.5px;transform:translateY(-50%);font-size:14.5px;font-weight:800;color:#333">موجودی قابل برداشت:</div>
+  <div class="p" style="left:8px;top:22.5px;transform:translateY(-50%);display:flex;align-items:center;gap:3px;direction:ltr"><b style="display:block;width:6px;height:6px;border:2px solid #111;border-radius:50%;box-sizing:content-box"></b><span style="font-size:9px;color:#555">ریال</span></div>
+  <div class="li" style="top:47.5px"></div>
+  <div class="p" style="right:11px;top:65px;transform:translateY(-50%);font-size:13.5px;color:#777;line-height:22.5px;white-space:normal;width:305px;text-align:right">برای تسویه درلحظه لازم است موجودی قابل برداشتان بیشتر از ۰ ریال باشد.</div>
+  <div class="p" style="left:10.5px;top:107.5px;width:274px;height:42px;background:#e1e1e3;border-radius:5px;color:#9c9c9c;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center">تسویه درلحظه</div>
+  <div class="p" style="left:295px;top:107.5px;width:34px;height:33.5px;background:#f6f7f9;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0a4ed9"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></div>
+  <div class="li" style="top:160.5px"></div>
+  <div class="p" style="right:11px;top:181.5px;transform:translateY(-50%);font-size:13px;color:#222">آخرین تسویه درلحظه:</div>
+  <div class="p" style="left:10.5px;top:172.5px;width:33px;height:19.5px;background:#3bb273;border-radius:5px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center">موفق</div>
+  
+ </div>
+ <div class="sheet"></div>
+ <div class="p" style="right:11.5px;top:358.5px;transform:translateY(-50%);font-size:19.5px;font-weight:800;color:#222">فهرست تراکنش‌ها</div>
+ <div class="lst" id="lst4"></div>
+</div>
+<!-- nav -->
+<div class="a" id="nav">
+  <div class="n on" style="left:322px"><svg width="34" height="34" viewBox="0 0 24 24" fill="#000"><path d="M12 3.2l9.2 8.1h-2.6V20h-4.6v-6H10v6H5.4v-8.7H2.8z"/></svg><span>خانه</span></div>
+  <div class="n" style="left:246.5px"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#a8a8a8"/><path d="M3 7l9 6.2L21 7" stroke="#fff" stroke-width="1.8" fill="none"/></svg><span>پیام‌ها</span></div>
+  <div class="n" style="left:116.5px"><svg width="34" height="34" viewBox="0 0 24 24" fill="#a8a8a8"><rect x="3" y="15" width="3.8" height="6" rx=".8"/><rect x="9" y="11.5" width="3.8" height="9.5" rx=".8"/><rect x="15" y="14" width="3.8" height="7" rx=".8"/><path d="M3 12.5l6-4 5 2.2 5.5-5.5" stroke="#a8a8a8" stroke-width="1.8" fill="none"/><circle cx="19.5" cy="3.8" r="2.4"/></svg><span>طرح تشویقی</span></div>
+  <div class="n" style="left:39px"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M3.5 3h11a1.7 1.7 0 0 1 1.7 1.7V11a1.7 1.7 0 0 1-1.7 1.7H9L6 15.5v-2.8H3.5A1.7 1.7 0 0 1 1.8 11V4.7A1.7 1.7 0 0 1 3.5 3z" fill="#a8a8a8"/><path d="M12 10.5h8.5a1.7 1.7 0 0 1 1.7 1.7v6a1.7 1.7 0 0 1-1.7 1.7H19v2.8l-3-2.8h-4a1.7 1.7 0 0 1-1.7-1.7v-6A1.7 1.7 0 0 1 12 10.5z" fill="#a8a8a8" stroke="#fff" stroke-width="1.2"/><text x="9" y="9.5" font-size="8" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">?</text></svg><span>پشتیبانی</span></div>
+</div>
+<div class="a" id="pw"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.6 6.6a8.2 8.2 0 1 0 10.8 0"/></svg></div>
+
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg",g=document.getElementById('blocks'),fa='۰۱۲۳۴۵۶۷۸۹';
+  function num(n){return String(n).replace(/\d/g,function(d){return fa[d]})}
+  var seed=11;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  function band(x,y,ang,cols,rows,w,h,gap){
+    var grp=document.createElementNS(NS,'g');
+    grp.setAttribute('transform','translate('+x+' '+y+') rotate('+ang+')');
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+      var bw=w+(rnd()*6-3),px=c*(w+gap)+gap;
+      var rc=document.createElementNS(NS,'rect');
+      rc.setAttribute('x',px);rc.setAttribute('y',r*(h+gap));
+      rc.setAttribute('width',w);rc.setAttribute('height',h);
+      rc.setAttribute('fill','#e9e9e9');rc.setAttribute('stroke','#d8d8d8');rc.setAttribute('stroke-width','.6');
+      grp.appendChild(rc);
+      var t=document.createElementNS(NS,'text');
+      t.setAttribute('x',px+w/2);t.setAttribute('y',r*(h+gap)+h/2+2.8);
+      t.setAttribute('font-size','7.6');t.setAttribute('fill','#8d8d8d');t.setAttribute('text-anchor','middle');
+      t.textContent=num(Math.floor(rnd()*95)+1);grp.appendChild(t);
+    }
+    g.appendChild(grp);
+  }
+  /* boulevard dir d=(0.57,-0.82), normal n=(0.82,0.57); centre passes (-30,415) */
+  var dx=.57,dy=-.82,nx=.82,ny=.57,P=[-30,415];
+  /* right of boulevard: bands along -23deg */
+  for(var s=-230;s<=470;s+=112){
+    var ox=P[0]+dx*s+nx*34, oy=P[1]+dy*s+ny*34;
+    band(ox,oy,-23,22,2,17,22,1.5);
+  }
+  /* second set shifted so no gaps at bottom right */
+  band(95,520,-23,22,2,17,22,1.5);
+  band(60,600,-23,22,2,17,22,1.5);
+  /* left of boulevard: blocks along boulevard */
+  for(var k=0;k<3;k++){
+    var s2=-60+k*0;
+  }
+  band(P[0]+dx*60-nx*(34+68),P[1]+dy*60-ny*(34+68),-55,13,3,17,20,1.5);
+  band(P[0]+dx*-90-nx*(34+68),P[1]+dy*-90-ny*(34+68),-55,6,3,17,20,1.5);
+  /* far-left vertical blocks */
+  band(-4,80,0,2,5,22,26,2);
+  band(46,95,0,2,6,22,26,2);
+  band(0,260,0,2,4,22,22,2);
+  band(0,370,0,2,3,22,22,2);
+  band(70,300,0,1,3,22,22,2);
+  band(0,470,0,2,3,24,22,2);
+
+
+  var s2=document.getElementById('s2');
+  document.getElementById('stats').onclick=function(){s2.classList.add('show')};
+  document.getElementById('x2b').onclick=function(){s2.classList.remove('show')};
+  document.querySelector('.n.on').onclick=function(){s2.classList.remove('show')};
+
+  var s3=document.getElementById('s3');
+  
+  document.querySelector('#s2 .bt').onclick=function(){s3.classList.add('show')};
+  document.getElementById('bkb').onclick=function(){s3.classList.remove('show')};
+  document.querySelector('.n.on').addEventListener('click',function(){s3.classList.remove('show')});
+
+  var s4=document.getElementById('s4');
+  (function(){
+    var d=[['۸٬۳۰۱٬۲۰۰','تسویه درلحظه','۰۹:۵۰'],['۱۰٬۶۵۰','مالیات بر ارزش افزوده <span dir="ltr">SNP-۲۶۱۲۰۵-۱۷۴۹۶-۷۴۲۲</span>','۰۹:۴۵'],['۱۰۶٬۵۰۰','کمیسیون سفر <span dir="ltr">SNP-۲۶۱۲۰۵-۱۷۴۹۶-۷۴۲۲</span>','۰۹:۴۵']],h='';
+    d.forEach(function(x){h+='<div class="it"><div class="ch">کاهش</div><div class="am">'+x[0]+' ریال</div><div class="ds">'+x[1]+'</div><div class="tm">'+x[2]+'</div><div class="dy">امروز</div><svg class="cv" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="#9a9ea4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 1.5L2 6.5l4.5 5"/></svg></div>'});
+    document.getElementById('lst4').innerHTML=h;
+  })();
+  var bl=document.getElementById('bal');bl.style.cursor='pointer';
+  bl.onclick=function(){s4.classList.add('show')};
+  document.getElementById('x4').onclick=function(){s4.classList.remove('show')};
+  document.querySelector('.n.on').addEventListener('click',function(){s4.classList.remove('show')});
+
+  /* ===== data & logic ===== */
+  var KEY='drvapp_v1',FA='۰۱۲۳۴۵۶۷۸۹';
+  function p2(n){return n<10?'0'+n:''+n}
+  function dk(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+  function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+  function fz(t){return String(t).replace(/\d/g,function(d){return FA[d]})}
+  function faInt(n){return fz(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'٬'))}
+  function faDec(n){return fz((Math.round(n*100)/100).toFixed(2).replace('.','٫'))}
+  function faNum(n){return fz(String(Math.round(n*100)/100).replace('.','٫'))}
+  function latin(n){return fz(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,','))}
+  function toNum(t){t=String(t).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[٬,،\s%٪]/g,'').replace('٫','.');var v=parseFloat(t);return isNaN(v)?null:v}
+  var Z={trips:0,income:0,km:0,sp:0,cancel:0};
+  function load(){try{var j=JSON.parse(localStorage.getItem(KEY));if(j&&j.days)return j}catch(e){}return null}
+  var S=load();
+  if(!S){S={credit:100000,rating:4.92,accept:19.73,days:{}};S.days[dk(new Date())]={trips:16,income:1229120,km:77,sp:120,cancel:5}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  function R(k){return S.days[k]||Z}
+  var pf=null;try{pf=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
+  function pd(d){var o={day:'',month:'',year:''};if(pf)pf.formatToParts(d).forEach(function(p){o[p.type]=p.value});return o}
+  var WD=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'],WI=['ی','د','س','چ','پ','ج','ش'];
+  var LB={credit:'اعتبار (ریال)',rating:'امتیاز',accept:'درصد سفر قبول‌شده',trips:'تعداد سفر',income:'درآمد خالص (تومان)',km:'مسافت طی‌شده (کیلومتر)',sp:'اس‌پی',cancel:'درصد لغو سفر'};
+  function $(i){return document.getElementById(i)}
+  function T(i,t){var e=$(i);if(e)e.textContent=t}
+  function ed(el,spec){if(el)el.setAttribute('data-ed',spec)}
+
+  function render(){
+    var now=new Date(),tk=dk(now),r=R(tk),pn=pd(now);
+    T('balv',latin(S.credit));T('wv',latin(S.credit));
+    T('rate',faDec(S.rating));
+    T('hdate',pn.day+' '+pn.month);
+    T('ha',faDec(S.accept)+'٪');T('hn',faInt(r.income)+' تومان');T('hc',faDec(r.cancel)+'٪');
+    T('s2r',faDec(S.rating));T('s2a','٪'+faDec(S.accept));
+    T('s2t',faInt(r.trips));T('s2k',faNum(r.km));T('s2s',faInt(r.sp));T('s2c','٪'+faDec(r.cancel));T('s2n',faInt(r.income));
+    ed($('bal'),'g|credit');ed($('rate'),'g|rating');ed($('s2r'),'g|rating');ed($('s2a'),'g|accept');
+    ed($('s2t'),'d|'+tk+'|trips');ed($('s2k').parentNode,'d|'+tk+'|km');ed($('s2s'),'d|'+tk+'|sp');ed($('s2c'),'d|'+tk+'|cancel');ed($('s2n').parentNode,'d|'+tk+'|income');
+    /* report page */
+    var a=addD(now,-5),pa=pd(a),rng;
+    if(pa.year!==pn.year)rng=pa.day+' '+pa.month+' '+pa.year+' - '+pn.day+' '+pn.month+' '+pn.year;
+    else if(pa.month!==pn.month)rng=pa.day+' '+pa.month+' - '+pn.day+' '+pn.month+' '+pn.year;
+    else rng=pa.day+' - '+pn.day+' '+pn.month+' '+pn.year;
+    T('s3d',rng);
+    T('s3n',faInt(r.income));ed($('s3n').parentNode,'d|'+tk+'|income');
+    var vals=[],sum=0,cnt=0,mx=0,i;
+    for(i=0;i<7;i++){var k=dk(addD(now,-i)),v=R(k).income;vals.push(v);if(v>0){sum+=v;cnt++}if(v>mx)mx=v}
+    T('s3v',faInt(cnt?sum/cnt:0));
+    var top=Math.max(2,Math.ceil(mx/1e6/2)*2),C=[311,262.5,213,164,115,66,17],c='';
+    c+='<div class="gl" style="top:97px"></div><div class="gl" style="top:200.5px"></div><div class="gl" style="top:304px"></div>';
+    c+='<div class="p" style="left:342px;top:97px;transform:translate(-50%,-50%);font-size:12.5px;color:#444">'+fz(top)+'</div>';
+    c+='<div class="p" style="left:342px;top:200.5px;transform:translate(-50%,-50%);font-size:12.5px;color:#444">'+fz(top/2)+'</div>';
+    for(i=6;i>=0;i--){
+      var h=Math.max(4,vals[i]/1e6/top*207),lf=C[i]-19.25,w=38.5;
+      if(i===6){lf=14;w=22.5}
+      c+='<div class="br" style="left:'+lf+'px;top:'+(304-h)+'px;height:'+h+'px;width:'+w+'px;'+(i===0?'background:#f2b53e':'')+'"></div>';
+      var lab=i===0?'امروز':i===1?'دیروز':WI[addD(now,-i).getDay()];
+      c+='<div class="xl" style="left:'+C[i]+'px">'+lab+'</div>';
+    }
+    $('ch3').innerHTML=c;
+    var h2='';
+    for(i=0;i<7;i++){
+      var d=addD(now,-i),k2=dk(d),q=R(k2),zero=!(q.trips||q.income||q.km||q.sp||q.cancel),pp=pd(d);
+      var bd=i===0?'امروز':i===1?'دیروز':WD[d.getDay()]+' '+pp.day+' '+pp.month;
+      var ef=function(f){return ' data-ed="d|'+k2+'|'+f+'"'};
+      h2+='<div class="dc'+(i===0?' f':'')+(zero?' z':'')+'" style="top:'+(500.5+i*218.5)+'px"><div class="bd">'+bd+'</div>'+
+      '<svg class="ch" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 1.5L2 6.5l4.5 5"/></svg>'+
+      '<div class="tr"'+ef('trips')+'>'+faInt(q.trips)+' سفر</div><div class="am"'+ef('income')+'>'+faInt(q.income)+'<small>تومان</small></div><div class="hr"></div>'+
+      '<div class="vd" style="left:116.5px"></div><div class="vd" style="left:215.5px"></div>'+
+      '<div class="lb" style="left:266px">مسافت طی‌شده</div><div class="lb" style="left:166px">اس‌پی</div><div class="lb" style="left:66px">لغو سفر</div>'+
+      '<div class="vv" style="left:263px"'+ef('km')+'>'+faNum(q.km)+'<small>کیلومتر</small></div><div class="vv" style="left:166px"'+ef('sp')+'>'+faInt(q.sp)+'</div><div class="vv" style="left:66px"'+ef('cancel')+'>٪'+faDec(q.cancel)+'</div></div>';
+    }
+    var tot=500.5+7*218.5+30;
+    $('in3').style.height=tot+'px';$('gs3').style.height=(tot-430)+'px';
+    var old=$('in3').querySelectorAll('.dc');for(i=0;i<old.length;i++)old[i].parentNode.removeChild(old[i]);
+    $('in3').insertAdjacentHTML('beforeend',h2);
+  }
+
+  /* ===== hidden editor (long-press) ===== */
+  var md=document.createElement('div');md.id='md';
+  md.innerHTML='<div class="mb"></div><div class="ms"><div class="mt" id="mt"></div><input id="mi" type="text" inputmode="decimal" autocomplete="off"><div class="mr"><button id="mo">ثبت</button><button id="mc">انصراف</button></div></div>';
+  $('stage').appendChild(md);
+  var cur=null,lp=false;
+  function get(sp){var p=sp.split('|');return p[0]==='g'?S[p[1]]:R(p[1])[p[2]]}
+  function setv(sp,v){var p=sp.split('|');if(p[0]==='g')S[p[1]]=v;else{var r=S.days[p[1]];if(!r){r=S.days[p[1]]={trips:0,income:0,km:0,sp:0,cancel:0}}r[p[2]]=v}save();render()}
+  function openEd(sp){
+    cur=sp;var p=sp.split('|'),f=p[0]==='g'?p[1]:p[2],t='ویرایش: '+LB[f];
+    if(p[0]==='d'){var q=p[1].split('-'),dd=new Date(+q[0],+q[1]-1,+q[2]),x=pd(dd);t+=' — '+x.day+' '+x.month}
+    $('mt').textContent=t;$('mi').value=String(get(sp));md.classList.add('on');
+    setTimeout(function(){$('mi').focus();$('mi').select()},60);
+    if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
+  }
+  function closeEd(){md.classList.remove('on');$('mi').blur();cur=null}
+  function okEd(){var v=toNum($('mi').value);if(v===null||v<0){$('mi').style.borderColor='#e5483b';return}$('mi').style.borderColor='';setv(cur,v);closeEd()}
+  $('mo').onclick=okEd;$('mc').onclick=closeEd;
+  md.querySelector('.mb').onclick=closeEd;
+  $('mi').addEventListener('keydown',function(e){if(e.key==='Enter')okEd()});
+  var tm=null,sx=0,sy=0;
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target.closest&&e.target.closest('[data-ed]');if(!t||md.classList.contains('on'))return;
+    sx=e.clientX;sy=e.clientY;clearTimeout(tm);
+    tm=setTimeout(function(){lp=true;openEd(t.getAttribute('data-ed'))},650);
+  });
+  function cancelLp(){clearTimeout(tm)}
+  document.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)cancelLp()});
+  document.addEventListener('pointerup',cancelLp);document.addEventListener('pointercancel',cancelLp);
+  document.addEventListener('scroll',cancelLp,true);
+  document.addEventListener('click',function(e){if(lp){e.stopPropagation();e.preventDefault();lp=false}},true);
+  document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('[data-ed]'))e.preventDefault()});
+
+  /* tap feedback */
+  ['stats','bal','menu','loc','fix','pref','pw'].forEach(function(i){var e=$(i);if(e)e.classList.add('tap')});
+  document.querySelectorAll('#s2 .sm,#s2 .bt,#s3 .tab,.n').forEach(function(e){e.classList.add('tap')});
+  ['x2b','bkb','x4'].forEach(function(i){$(i).classList.add('tap2')});
+  document.querySelectorAll('.tap2').forEach(function(e){});
+  document.addEventListener('pointerdown',function(e){if(navigator.vibrate&&e.target.closest&&e.target.closest('.tap,.tap2,#s4 .it'))try{navigator.vibrate(6)}catch(x){}},true);
+
+  render();
+  setInterval(render,30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
+  var st=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/360,innerHeight/691);
+    st.style.transform='scale('+s+') translate(-50%,-50%)';
+    st.style.transformOrigin='0 0';
+    st.style.left='50%';st.style.top='50%';
+  }
+  fit();addEventListener('resize',fit);
+})();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body>
+</html>
